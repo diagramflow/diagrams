@@ -18,15 +18,22 @@ Start at [Documentation](/diagrams/docs/README.md), then use:
 - [Upstream Provenance](/diagrams/UPSTREAM.md) for snapshot history and attribution.
 - [Releases](/diagrams/docs/releases/README.md) for release evidence.
 - [Migrations](/diagrams/docs/migrations/README.md) for compatibility-impacting upgrades.
+- [Root ADR-015](/docs/decisions/ADR-015-own-diagrams-distribution.md) for the
+  cross-repository ownership and Git-consumption decision.
+- [Document Link Standard](/docs/standards/document-link-standard.md) for
+  maintainer documentation links.
 
 ## Commands
 
 Graphviz must be installed and available on `PATH`.
 
 ```bash
-uv sync --all-groups
+uv sync --all-groups --frozen
 uv run pytest
 ```
+
+`uv.lock` is the only maintained lockfile; the tracked `poetry.lock` is not read by the
+hatchling build, CI or consumers.
 
 ## Compatibility And Release Guardrails
 

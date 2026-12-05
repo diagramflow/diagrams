@@ -1,5 +1,28 @@
 # Changelogs
 
+## Unreleased
+
+Changes on the default branch after `v1.0.0` that are not in any tag:
+
+- Widen the runtime `graphviz` bound from `<0.21.0` to `<0.22.0`.
+- Widen development-only bounds for pytest, pillow, pylint, isort and black, and refresh
+  `uv.lock` within the allowed ranges.
+
+The package version in `pyproject.toml` still reads `1.0.0`; ship these changes as a new
+semantic version rather than under the existing `v1.0.0` tag.
+
+## 1.0.0
+
+Tagged `v1.0.0` on 2026-08-18. First DiagramFlow-owned release: a clean-history
+compatibility snapshot of upstream `mingrammer/diagrams` `v0.25.1` (commit
+`dd0763d939f377c99898951a489e813c0360cd4a`) with no intentional public-API, provider,
+resource or rendering changes. The release builds with hatchling, locks dependencies in
+`uv.lock`, and adds a compatibility workflow that compares a fixed render corpus against
+upstream `diagrams==0.25.1`. Provenance is recorded in [Upstream provenance](/diagrams/UPSTREAM.md).
+
+Upstream releases between 0.17.0 and 0.25.1 are not repeated here; see the upstream
+project's release notes.
+
 ## 0.17.0
 
 ### Added
