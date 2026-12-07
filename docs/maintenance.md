@@ -3,65 +3,58 @@
 This repository is DiagramFlow's independent, public distribution of the
 `diagrams` Python package.
 
-## Local Setup
-
-Requirements:
-
-- Python 3.9 through 3.13 for CI compatibility.
-- Python 3.11 for release-gate verification.
-- Graphviz on `PATH`.
-- `uv` for dependency resolution and test execution.
-
-Commands:
-
-```bash
-uv sync --all-groups
-uv run pytest
-```
-
 ## Compatibility Contract
 
-The `v1.0.0` release is a compatibility release based on upstream
-`mingrammer/diagrams v0.25.1` at commit
-`dd0763d939f377c99898951a489e813c0360cd4a`.
+`v1.0.0` is a compatibility release based on upstream `mingrammer/diagrams
+v0.25.1` at commit `dd0763d939f377c99898951a489e813c0360cd4a`. Maintain
+compatibility for:
 
-Maintain compatibility for:
-
-- Python package name and namespace: `diagrams`.
-- Public modules and provider classes.
-- Packaged resources under `resources/`.
-- Graphviz-facing rendering behavior.
-- Runtime dependency bounds unless a reviewed release changes them.
+- the Python package name and namespace `diagrams`;
+- public modules and provider classes;
+- packaged resources under `resources/`;
+- Graphviz-facing rendering behavior;
+- runtime dependency bounds, unless a reviewed release changes them.
 
 ## Release Policy
 
-- Use Semantic Versioning.
-- Create immutable annotated tags such as `v1.0.0`.
+- Use Semantic Versioning with immutable annotated tags such as `v1.0.0`.
+- Never move an existing release tag; ship fixes as new versions.
 - Do not publish wheels or source distributions to PyPI.
-- Do not move existing release tags. Ship fixes as new versions.
 - Do not configure automatic upstream synchronization.
+
+## Release Gate
+
+Python 3.11 with Graphviz on `PATH` is the release baseline, even though
+package metadata and CI cover Python 3.9 through 3.13:
+
+```bash
+uv sync --all-groups --frozen
+uv run pytest
+```
+
+The compatibility workflow additionally renders a fixed corpus with upstream
+`diagrams==0.25.1` and compares it with the candidate package.
 
 ## Security And Operations
 
 DiagramFlow owns security maintenance after the snapshot. Treat dependency,
-Python, Graphviz, and packaged-resource issues as DiagramFlow-owned issues even
-when the original code came from upstream.
-
-Runtime services should consume this repository from a public Git tag with a
-frozen lockfile. A failed Git fetch during a new build should fail the build,
-not fall back to PyPI.
+Python, Graphviz, and packaged-resource issues as DiagramFlow-owned even when
+the code came from upstream. Runtime services consume this repository from a
+public Git tag with a frozen lockfile; a failed Git fetch during a build must
+fail the build, not fall back to PyPI.
 
 ## Consumer Compatibility
 
 - Diagram Service may emit only public `diagrams` imports supported by the
   selected release.
-- Generate Service resolves the public Git tag to an exact commit in `uv.lock`,
-  builds it into the container image, and has no runtime dependency on GitHub.
+- Generate Service resolves the public Git tag to an exact commit in
+  `uv.lock`, builds it into the container image, and has no runtime dependency
+  on GitHub.
 - Consumer HTTP contracts, `.df` conversion ownership, and subprocess isolation
   remain outside this library.
-- Verify the library import/resource corpus, Diagram Service node-registry
-  imports, and Generate Service PNG/JPG/SVG execution before adopting a new
-  release.
+- Before adopting a new release, verify the library import/resource corpus,
+  Diagram Service node-registry imports, and Generate Service PNG/JPG/SVG
+  execution.
 
 If a build cannot resolve the immutable Git source, stop the build and retain
 the last verified container image. If a rendering regression appears after

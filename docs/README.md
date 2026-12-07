@@ -1,43 +1,29 @@
 # Diagrams Documentation
 
-## Purpose
-
-This is the maintainer router for DiagramFlow's independently governed public
-`diagrams` distribution. The repository is a shared Python library, not a
-DiagramFlow backend service, so it does not own service API, database, event,
-or deployment-runtime documentation.
+Maintainer router for DiagramFlow's independently governed public `diagrams`
+distribution. The repository is a shared Python library, not a DiagramFlow
+backend service, so it owns no service API, database, event, or deployment
+documentation.
 
 ## Current Contracts
 
-- [Public package overview](/README.md) — installation, supported public use,
-  and package entry points.
-- [Maintenance](/docs/maintenance.md) — compatibility, release, security, and
-  runtime-consumer policy.
-- [Development](/DEVELOPMENT.md) — local development environments and legacy
-  contributor commands.
-- [Contributing](/CONTRIBUTING.md) — contribution workflow.
-- [Agent guide](/AGENTS.md) — task routing, boundaries, commands, and security
-  constraints.
+- [Maintenance](/diagrams/docs/maintenance.md): compatibility, release,
+  security, and consumer policy, plus the release-gate commands.
+- [Package overview](/diagrams/README.md): installation and public use.
+- [Development](/diagrams/DEVELOPMENT.md): Docker and macOS environments.
+- [Contributing](/diagrams/CONTRIBUTING.md): node, provider, alias, and
+  website changes.
+- [Maintainer guide](/diagrams/AGENTS.md): task routing, boundaries, and
+  guardrails.
 
 ## Lifecycle And Provenance
 
-- [Upstream provenance](/UPSTREAM.md) — immutable source snapshot and ownership
-  transfer boundary.
-- [Release history](/CHANGELOG.md) and [release index](/docs/releases/README.md)
-  — historical shipped evidence; these do not replace current contracts.
-- [Migration index](/docs/migrations/README.md) — compatibility-impacting
-  consumer guidance between DiagramFlow releases.
-- [Decision index](/docs/decisions/README.md) — active repository-local
+- [Upstream provenance](/diagrams/UPSTREAM.md): immutable source snapshot and
+  ownership boundary.
+- [Release index](/diagrams/docs/releases/README.md) and
+  [release history](/diagrams/CHANGELOG.md): shipped evidence, not current
+  contracts.
+- [Migration index](/diagrams/docs/migrations/README.md):
+  compatibility-impacting consumer guidance between DiagramFlow releases.
+- [Decision index](/diagrams/docs/decisions/README.md): repository-local
   architectural decisions, when any are introduced.
-
-## Verification
-
-Use Python 3.11 with Graphviz available on `PATH` for the release gate:
-
-```bash
-uv sync --all-groups --frozen
-uv run pytest
-```
-
-The compatibility workflow additionally renders a fixed corpus with upstream
-`diagrams==0.25.1` and compares it with the candidate package.

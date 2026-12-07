@@ -7,13 +7,10 @@
 ![Run tests](https://github.com/diagramflow/diagrams/workflows/Run%20tests/badge.svg?branch=main)
 
 This is DiagramFlow's independent public distribution of the `diagrams` Python
-package. The initial release, `v1.0.0`, is a compatibility release based on
-`mingrammer/diagrams v0.25.1`; see [UPSTREAM.md](UPSTREAM.md) for exact
-provenance and attribution.
-
-Maintainers should start at the [documentation router](/docs/README.md) for
-current compatibility, development, release, migration, and ownership
-contracts.
+package. Release `v1.0.0` is a compatibility release based on
+`mingrammer/diagrams v0.25.1`; see [UPSTREAM.md](UPSTREAM.md) for provenance
+and attribution. Maintainer documentation (compatibility, development, release,
+and migration contracts) starts at [docs/README.md](docs/README.md).
 
 **Diagram as Code**.
 
@@ -69,8 +66,6 @@ You can find all the examples on the [examples](https://diagrams.mingrammer.com/
 ## Contributing
 
 To contribute to diagram, check out [contribution guidelines](CONTRIBUTING.md).
-
-> Let me know if you are using diagrams! I'll add you in showcase page. (I'm working on it!) :)
 
 ## Who uses it?
 
