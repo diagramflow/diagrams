@@ -3,27 +3,25 @@ id: installation
 title: Installation
 ---
 
-**diagrams** requires **Python 3.7** or higher, check your Python version first.
-
-**diagrams** uses [Graphviz](https://www.graphviz.org/) to render the diagram, so you need to [install Graphviz](https://graphviz.gitlab.io/download/) to use it.
-
-> macOS users using [Homebrew](https://brew.sh) can install Graphviz via `brew install graphviz` . Similarly, Windows users with [Chocolatey](https://chocolatey.org) installed can run `choco install graphviz` or use [Winget](https://learn.microsoft.com/windows/package-manager/) via `winget install Graphviz.Graphviz -i`.
-
-After installing Graphviz (or if you already have it), install **diagrams**:
+DiagramFlow's distribution requires Python 3.9 or later in the Python 3 series,
+Git for a fresh install, and [Graphviz](https://graphviz.org/download/) on your
+PATH. Check the interpreter and renderer before installing.
 
 ```shell
-# using pip (pip3)
-$ pip install diagrams
-
-# using pipenv
-$ pipenv install diagrams
-
-# using poetry
-$ poetry add diagrams
-
-# using uv
-$ uv tool install diagrams
+python --version
+dot -V
 ```
+
+Install the reviewed Git tag in your project's virtual environment. The package
+on PyPI shares the import name and has a separate release history.
+
+```shell
+python -m pip install "diagrams @ git+https://github.com/diagramflow/diagrams@v1.0.0"
+```
+
+Runtime services pin the Git tag and use a frozen lockfile. If fetching the
+tag fails, resolve Git access before retrying. See the
+[release policy](/docs/maintenance.md#release-policy).
 
 ## Quick Start
 
