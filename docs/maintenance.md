@@ -19,6 +19,19 @@ uv sync --all-groups
 uv run pytest
 ```
 
+## Documentation assets
+
+The [library index](README.md) links to the guides, examples and node catalogs.
+Review them as repository Markdown. The [documentation tests](../tests/test_documentation.py)
+check image paths and navigation during the Python test suite.
+
+Generated catalog pages share icons with the installed library through
+`resources/`. Example illustrations live in `assets/img/examples/`.
+`assets/img/archive/` preserves distinct source artwork from the former site,
+including older EventBridge variants and branding. These files stay outside
+the Python distribution. Use the [contribution guide](../CONTRIBUTING.md#documentation)
+when updating catalogs.
+
 ## Compatibility Contract
 
 The `v1.0.0` release is a compatibility release based on upstream

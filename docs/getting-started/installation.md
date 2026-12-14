@@ -1,7 +1,4 @@
----
-id: installation
-title: Installation
----
+# Installation
 
 DiagramFlow's distribution requires Python 3.9 or later in the Python 3 series,
 Git for a fresh install, and [Graphviz](https://graphviz.org/download/) on your
@@ -21,7 +18,7 @@ python -m pip install "diagrams @ git+https://github.com/diagramflow/diagrams@v1
 
 Runtime services pin the Git tag and use a frozen lockfile. If fetching the
 tag fails, resolve Git access before retrying. See the
-[release policy](/docs/maintenance.md#release-policy).
+[release policy](../maintenance.md#release-policy).
 
 ## Quick Start
 
@@ -44,7 +41,7 @@ $ python diagram.py
 
 This generates the diagram below:
 
-![web service diagram](/img/web_service_diagram.png)
+![web service diagram](../../assets/img/examples/web_service_diagram.png)
 
 It will be saved as `web_service.png` in your working directory.
 
@@ -58,4 +55,4 @@ $ diagrams diagram1.py diagram2.py
 
 ## Next
 
-See more [Examples](/docs/getting-started/examples) or see the [Guides](/docs/guides/diagram) page for more details.
+Explore the [examples](examples.md) or read the [diagram guide](../guides/diagram.md).

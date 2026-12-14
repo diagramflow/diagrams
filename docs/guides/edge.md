@@ -1,7 +1,4 @@
----
-id: edge
-title: Edges
----
+# Edges
 
 `Edge` represents an edge between nodes.
 
@@ -65,7 +62,7 @@ with Diagram(name="Advanced Web Service with On-Premises (colored)", show=False)
         >> Edge(color="darkorange") \
         >> aggregator
 ```
-![advanced web service with on-premise diagram colored](/img/advanced_web_service_with_on-premise_colored.png)
+![advanced web service with on-premise diagram colored](../../assets/img/examples/advanced_web_service_with_on-premises_colored.png)
 
 ## Less Edges
 
@@ -118,7 +115,7 @@ with Diagram("\nAdvanced Web Service with On-Premise Less edges", show=False) as
 diag
 ```
 
-![advanced web service with on-premise less edges](/img/advanced_web_service_with_on-premise_less_edges.png)
+![advanced web service with on-premise less edges](../../assets/img/examples/advanced_web_service_with_on-premise_less_edges.png)
 
 ## Merged Edges
 
@@ -192,4 +189,4 @@ with Diagram("\n\nAdvanced Web Service with On-Premise Merged edges", show=False
 
 diag
 ```
-![advanced web service with on-premise merged edges](/img/advanced_web_service_with_on-premise_merged_edges.png)
+![advanced web service with on-premise merged edges](../../assets/img/examples/advanced_web_service_with_on-premise_merged_edges.png)

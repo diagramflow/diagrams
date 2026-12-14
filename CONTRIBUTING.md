@@ -101,22 +101,27 @@ Then just run the `./autogen.sh` to generate the added or updated aliases. (cf. 
 >
 > Or you can use the docker image.
 
+## Documentation
+
+Read the [documentation index](docs/README.md) in a Markdown viewer or on
+GitHub. Add a link there for each new guide or provider catalog. Keep links
+and image paths relative to the file that contains them.
+
+- Put example diagrams in `assets/img/examples/`.
+- Reference icons directly in `resources/`. Update `templates/apidoc.tmpl`
+  and the generated catalogs together when changing the layout.
+- Edit the [Custom](docs/nodes/custom.md) and [C4](docs/nodes/c4.md)
+  guides by hand. They contain examples beyond the generated node listings.
+
 ## Run Tests
 
+Use Python 3.11 and Graphviz. Run these checks from the repository root.
+
 ```shell
-python -m unittest tests/*.py -v
+uv sync --all-groups --frozen
+uv run --frozen pytest tests/test_documentation.py
+uv run --frozen pytest
 ```
 
-## Testing changes to the website
-
-The [Docusaurus](https://docusaurus.io/)-based documentation website can be run by installing dependencies, then simply running `npm run start`.
-
-```bash
-cd website/
-npm i
-npm run start
-```
-
-The website will be available on [http://localhost:3000](http://localhost:3000).
-
-Edit files in `website/` and `docs/` respectively to edit documentation.
+The documentation tests check local illustrations, catalog navigation and
+generated icon paths. Preview edited pages in a Markdown viewer as well.

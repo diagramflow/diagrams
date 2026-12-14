@@ -1,7 +1,4 @@
----
-id: custom
-title: Custom
----
+# Custom
 
 ## Custom with local icons
 
@@ -43,7 +40,7 @@ with Diagram("Custom with local icons\n Can be downloaded here: \nhttps://creati
 
 It will generate the following diagram:
 
-![custom local](/img/custom_local.png)
+![custom local](../../assets/img/examples/custom_local.png)
 
 
 ## Custom with remote icons
@@ -58,7 +55,7 @@ from urllib.request import urlretrieve
 with Diagram("Custom with remote icons", show=False, filename="custom_remote", direction="LR"):
 
   # download the icon image file
-  diagrams_url = "https://github.com/mingrammer/diagrams/raw/master/assets/img/diagrams.png"
+  diagrams_url = "https://raw.githubusercontent.com/diagramflow/diagrams/v1.0.0/assets/img/diagrams.png"
   diagrams_icon = "diagrams.png"
   urlretrieve(diagrams_url, diagrams_icon)
 
@@ -66,13 +63,13 @@ with Diagram("Custom with remote icons", show=False, filename="custom_remote", d
 
   with Cluster("Some Providers"):
 
-    openstack_url = "https://github.com/mingrammer/diagrams/raw/master/resources/openstack/openstack.png"
+    openstack_url = "https://raw.githubusercontent.com/diagramflow/diagrams/v1.0.0/resources/openstack/openstack.png"
     openstack_icon = "openstack.png"
     urlretrieve(openstack_url, openstack_icon)
 
     openstack = Custom("OpenStack", openstack_icon)
 
-    elastic_url = "https://github.com/mingrammer/diagrams/raw/master/resources/elastic/saas/elastic.png"
+    elastic_url = "https://raw.githubusercontent.com/diagramflow/diagrams/v1.0.0/resources/elastic/saas/elastic.png"
     elastic_icon = "elastic.png"
     urlretrieve(elastic_url, elastic_icon)
 
@@ -84,7 +81,7 @@ with Diagram("Custom with remote icons", show=False, filename="custom_remote", d
 
 It will generate the following diagram:
 
-![custom local](/img/custom_remote.png)
+![Custom nodes with remote icons](../../assets/img/examples/custom_remote.png)
 
 
-Another example can be found [Here](https://diagrams.mingrammer.com/docs/getting-started/examples#rabbitmq-consumers-with-custom-nodes).
+See [RabbitMQ consumers with custom nodes](../getting-started/examples.md#rabbitmq-consumers-with-custom-nodes).

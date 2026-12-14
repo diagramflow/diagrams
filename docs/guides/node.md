@@ -1,7 +1,4 @@
----
-id: node
-title: Nodes
----
+# Nodes
 
 `Node` is an object representing a node or system component.
 
@@ -59,7 +56,7 @@ from diagrams.oci.storage import FileStorage, StorageGateway
 
 You can find lists of all available nodes for each provider in the sidebar on the left.
 
-For example, [here](https://diagrams.mingrammer.com/docs/nodes/aws) is the list of all available AWS nodes.
+Browse the [AWS node catalog](../nodes/aws.md) for class names, aliases and icons.
 
 ## Data Flow
 
@@ -84,7 +81,7 @@ with Diagram("Web Services", show=False):
 
 > Be careful when using `-` and any shift operators together. It can cause unexpected results due to Python's operator precedence, so you might have to use parentheses.
 
-![web services diagram](/img/web_services_diagram.png)
+![web services diagram](../../assets/img/examples/web_services_diagram.png)
 
 > The order of rendered diagrams is the reverse of the declaration order.
 
@@ -108,7 +105,7 @@ with Diagram("Workers", show=False, direction="TB"):
     lb >> EC2("worker5") >> db
 ```
 
-![workers diagram](/img/workers_diagram.png)
+![workers diagram](../../assets/img/examples/workers_diagram.png)
 
 ## Group Data Flow
 
@@ -128,6 +125,6 @@ with Diagram("Grouped Workers", show=False, direction="TB"):
                   EC2("worker5")] >> RDS("events")
 ```
 
-![grouped workers diagram](/img/grouped_workers_diagram.png)
+![grouped workers diagram](../../assets/img/examples/grouped_workers_diagram.png)
 
 > You can't connect two **lists** directly because shift/arithmetic operations between lists are not allowed in Python.

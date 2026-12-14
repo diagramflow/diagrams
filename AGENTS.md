@@ -12,12 +12,19 @@ publish to PyPI or private indexes, or configure automatic synchronization with
 
 ## Required Context
 
-Start at [Documentation](/diagrams/docs/README.md), then use:
+Start at the [documentation index](docs/README.md), then use the relevant contract.
 
-- [Maintenance Contract](/diagrams/docs/maintenance.md) for compatibility and release policy.
-- [Upstream Provenance](/diagrams/UPSTREAM.md) for snapshot history and attribution.
-- [Releases](/diagrams/docs/releases/README.md) for release evidence.
-- [Migrations](/diagrams/docs/migrations/README.md) for compatibility-impacting upgrades.
+- [Maintenance Contract](docs/maintenance.md) for compatibility and release policy.
+- [Upstream Provenance](UPSTREAM.md) for snapshot history and attribution.
+- [Releases](docs/releases/README.md) for release evidence.
+- [Migrations](docs/migrations/README.md) for compatibility-impacting upgrades.
+
+## Documentation
+
+Maintain the Python guides as repository Markdown. The
+[contribution guide](CONTRIBUTING.md#documentation) covers navigation, generated
+catalogs and images. Keep packaged icons in `resources/` and documentation
+illustrations in `assets/img/`. Documentation requires no Node build or deploy.
 
 ## Commands
 

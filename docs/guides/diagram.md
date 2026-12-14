@@ -1,7 +1,4 @@
----
-id: diagram
-title: Diagrams
----
+# Diagrams
 
 `Diagram` is a primary object representing a diagram.
 

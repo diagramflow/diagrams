@@ -11,7 +11,7 @@ package. The initial release, `v1.0.0`, is a compatibility release based on
 `mingrammer/diagrams v0.25.1`; see [UPSTREAM.md](UPSTREAM.md) for exact
 provenance and attribution.
 
-Maintainers should start at the [documentation router](/docs/README.md) for
+Maintainers should start at the [documentation index](docs/README.md) for
 current compatibility, development, release, migration, and ownership
 contracts.
 
@@ -56,21 +56,21 @@ It uses [Graphviz](https://www.graphviz.org/) to render the diagram, so you need
 $ pip install "diagrams @ git+https://github.com/diagramflow/diagrams@v1.0.0"
 ```
 
-You can start with [quick start](https://diagrams.mingrammer.com/docs/getting-started/installation#quick-start). Check out [guides](https://diagrams.mingrammer.com/docs/guides/diagram) for more details, and you can find all available nodes list in [here](https://diagrams.mingrammer.com/docs/nodes/aws).
+Follow the [quick start](docs/getting-started/installation.md#quick-start),
+read the [guides](docs/README.md#guides) or browse the
+[node catalogs](docs/README.md#node-catalogs).
 
 ## Examples
 
 | Event Processing                                             | Stateful Architecture                                        | Advanced Web Service                                         |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------ |
-| ![event processing](https://diagrams.mingrammer.com/img/event_processing_diagram.png) | ![stateful architecture](https://diagrams.mingrammer.com/img/stateful_architecture_diagram.png) | ![advanced web service with on-premises](https://diagrams.mingrammer.com/img/advanced_web_service_with_on-premises.png) |
+| ![event processing](assets/img/examples/event_processing_diagram.png) | ![stateful architecture](assets/img/examples/stateful_architecture_diagram.png) | ![advanced web service with on-premises](assets/img/examples/advanced_web_service_with_on-premises.png) |
 
-You can find all the examples on the [examples](https://diagrams.mingrammer.com/docs/getting-started/examples) page.
+You can find all the examples on the [examples](docs/getting-started/examples.md) page.
 
 ## Contributing
 
 To contribute to diagram, check out [contribution guidelines](CONTRIBUTING.md).
-
-> Let me know if you are using diagrams! I'll add you in showcase page. (I'm working on it!) :)
 
 ## Who uses it?
 

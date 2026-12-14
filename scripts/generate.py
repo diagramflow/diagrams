@@ -1,5 +1,6 @@
 import os
 import sys
+from pathlib import Path
 from typing import Iterable
 
 from jinja2 import Environment, FileSystemLoader, Template, exceptions
@@ -42,6 +43,7 @@ def gen_classes(pvd: str, typ: str, paths: Iterable[str]) -> str:
 
 
 def gen_apidoc(pvd: str, typ_paths: dict) -> str:
+    """Render the provider catalog with portable paths to packaged icons."""
     try:
         default_tmp = cfg.TMPL_APIDOC.split(".")
         tmpl_file = f"{default_tmp[0]}_{pvd}.{default_tmp[1]}"
@@ -60,7 +62,7 @@ def gen_apidoc(pvd: str, typ_paths: dict) -> str:
         typ_classes[typ] = []
         for path in paths:
             name = _gen_class_name(path)
-            resource_path = os.path.join(resource_root, path)
+            resource_path = Path(resource_root, path).as_posix()
             alias = cfg.ALIASES[pvd].get(typ, {}).get(name)
             typ_classes[typ].append(
                 {"name": name, "alias": alias, "resource_path": resource_path})

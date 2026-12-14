@@ -1,7 +1,4 @@
----
-id: cluster
-title: Clusters
----
+# Clusters
 
 `Cluster` allows you to group (or cluster) nodes in an isolated group.
 
@@ -29,7 +26,7 @@ with Diagram("Simple Web Service with DB Cluster", show=False):
     dns >> web >> db_primary
 ```
 
-![simple web service with db cluster diagram](/img/simple_web_service_with_db_cluster_diagram.png)
+![simple web service with db cluster diagram](../../assets/img/examples/simple_web_service_with_db_cluster_diagram.png)
 
 ## Nested Clusters
 
@@ -66,6 +63,6 @@ with Diagram("Event Processing", show=False):
     handlers >> dw
 ```
 
-![event processing diagram](/img/event_processing_diagram.png)
+![event processing diagram](../../assets/img/examples/event_processing_diagram.png)
 
 > There is no depth limit to nesting. Feel free to create nested clusters as deep as you want.
